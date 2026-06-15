@@ -131,3 +131,46 @@ def validate_budget_query(
         )
 
     return None
+
+
+def validate_sort_query(
+    sort_by,
+    order
+):
+    """
+    Validate incoming sorting parameters.
+
+    Args:
+        sort_by (str): The field name requested for sorting.
+        order (str): The direction of the sort order.
+
+    Returns:
+        str: An error message string if validation fails, or None if valid.
+    """
+
+    # We only allow the 'price' field for this endpoint
+    if (
+        sort_by and
+        sort_by.strip().lower() != "price"
+    ):
+        return (
+            "Invalid sorting field"
+        )
+
+    # We only allow 'asc' or 'desc' values
+    if order:
+
+        normalized_order = (
+            order.strip().lower()
+        )
+
+        if (
+            normalized_order
+            not in
+            ["asc", "desc"]
+        ):
+            return (
+                "Invalid sorting order"
+            )
+
+    return None

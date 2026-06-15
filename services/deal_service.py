@@ -83,7 +83,7 @@ class DealService:
         """
 
       
-        deals = TravelDeal.query
+        deals = TravelDeal.query.all()
 
         parsed_min = (
             float(min_price)
@@ -108,3 +108,54 @@ class DealService:
         ]
 
         return filtered_deals
+
+
+
+    @staticmethod
+    def sort_deals(
+        sort_by,
+        order
+    ):
+        """
+        Sort travel deals by a specific field and direction.
+
+        Args:
+            sort_by (str): The dictionary field key to sort items by.
+            order (str): The direction determining ascending or descending sequence.
+
+        Returns:
+            list: A newly sorted collection of Deal objects.
+        """
+
+       
+        deals = TravelDeal.query.all()
+
+        # Default fallback settings if parameters are empty
+        field = (
+            sort_by.strip().lower()
+            if sort_by
+            else "price"
+        )
+
+        direction = (
+            order.strip().lower()
+            if order
+            else "asc"
+        )
+
+        is_reverse = (
+            direction == "desc"
+        )
+
+        # Sort dynamically using standard python sorting tools
+        sorted_deals = sorted(
+            deals,
+            key=lambda deal: getattr(
+                deal,
+                field,
+                0.0
+            ),
+            reverse=is_reverse
+        )
+
+        return sorted_deals

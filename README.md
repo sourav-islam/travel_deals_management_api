@@ -7,18 +7,23 @@ This project follows a **layered architecture (Routes → Services → Database)
 
 ## 🚀 Features
 
+### Core Operations
 - Create travel deals
 - Retrieve all travel deals
-- Retrieve single deal by ID
-- Input validation with reusable logic
-- Clean layered architecture
-- Centralized business logic (Service layer)
-- Proper HTTP status codes
-- JSON-based API responses
-- SQLite database integration
-- Environment variable configuration (`.env`)
-- Global error handling
+- Retrieve single deal by ID with built-in history tracking
 
+### Advanced Search & Query Analytics (New)
+- **Advanced Search:** Partial and case-insensitive query matching for destinations, platforms, and travel types
+- **Budget Filtering:** Reusable business logic to filter travel deals within valid minimum and maximum price constraints
+- **Dynamic Sorting:** Sequence ordering dynamically sorted by fields (such as price) in ascending or descending directions
+- **Recently Viewed Deals:** Lightweight, in-memory sequence tracking pipeline showing up to 5 of the latest interactively accessed deals.
+
+### System Architecture & Quality Controls
+- Standardized API envelope structure (`{"data": [...], "status": "OK"}`) using Python's native `http` status code definitions.
+- Clean, decoupled layered architecture with centralized business profiles inside the service layer.
+- Reusable verification validation logic to isolate edge cases cleanly.
+- Centralized system logger tracking execution paths, invalid entries, and internal statuses (`info`, `warning`, `error`).
+- SQLite database integration alongside automated environment variable configurations (`.env`).
 ---
 
 ## 🏗️ Project Architecture
@@ -113,6 +118,28 @@ Server will start at: http://127.0.0.1:5000
 
 ## 🧳 Travel Deal APIs
 
-GET    /deals/<id>  
-POST   /deals  
-PUT    /deals/<id>  
+### Base CRUD Endpoints
+
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `POST` | `/deals` | Create a new travel deal record |
+| `GET` | `/deals` | Retrieve all travel deals |
+| `GET` | `/deals/<id>` | Fetch a single deal by ID (Adds item to recent tracking history) |
+| `PUT` | `/deals/<id>` | Update an existing travel deal profile by ID |
+
+### Advanced Features Endpoints (Part 02)
+
+| Method | Endpoint | Parameters | Description |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/deals/search` | `destination`, `platform`, `travel_type` | Search deals with case-insensitive and partial string logic. |
+| `GET` | `/deals/filter` | `min_price`, `max_price` | Filter deals inside target budget ranges. |
+| `GET` | `/deals/sort` | `sort_by`, `order` | Sort elements dynamically (e.g., `sort_by=price&order=desc`). |
+| `GET` | `/deals/recent` | *None* | Retrieve up to 5 of the most recently viewed travel deals. |
+
+### 🔍 Validation Rules & Edge Cases Handled
+
+The system performs strict validation checks before execution to prevent dirty operations:
+
+* **Budget Validation:** `min_price` cannot be negative, and `max_price` cannot be smaller than `min_price`.
+* **Sorting Validation:** Restricts sorting exclusively to allowed fields (`price`) and verified direction commands (`asc` / `desc`).
+* **Search Constraints:** Completely empty parameters or unknown structural allocations provide descriptive feedback responses.

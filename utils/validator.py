@@ -25,6 +25,9 @@ def validate_deal(data):
 
     return errors
 
+
+
+
 # Validation for search queries
 def validate_search_query(
     destination,
@@ -69,5 +72,62 @@ def validate_search_query(
             return (
                 "Invalid travel type"
             )
+
+    return None
+
+# Validation for budget filter queries
+def validate_budget_query(
+    min_price,
+    max_price
+):
+    """
+    Validate incoming budget filter parameters.
+
+    Args:
+        min_price (str/float): The minimum price parameter from request.
+        max_price (str/float): The maximum price parameter from request.
+
+    Returns:
+        str: An error message string if validation fails, or None if valid.
+    """
+
+    try:
+        parsed_min = None
+        parsed_max = None
+
+        if min_price:
+
+            parsed_min = float(min_price)
+
+            if parsed_min < 0:
+                return (
+                    "min_price cannot be negative"
+                )
+
+        if max_price:
+
+            parsed_max = float(max_price)
+
+            if parsed_max < 0:
+                return (
+                    "max_price cannot be negative"
+                )
+
+        if (
+            parsed_min is not None and
+            parsed_max is not None
+        ):
+
+            if parsed_max < parsed_min:
+                return (
+                    "max_price cannot be "
+                    "smaller than min_price"
+                )
+
+    except ValueError:
+        return (
+            "Price parameters "
+            "must be valid numbers"
+        )
 
     return None

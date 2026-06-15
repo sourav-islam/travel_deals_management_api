@@ -2,7 +2,7 @@ import logging
 from http import HTTPStatus
 from flask import Blueprint,request, jsonify
 from services.deal_service import DealService
-from utils.validator import validate_deal, validate_search_query
+from utils.validator import validate_deal, validate_search_query, validate_budget_query
 
 deal_bp = Blueprint("deals", __name__)
 logger = logging.getLogger(
@@ -131,6 +131,86 @@ def search_deals():
                 deal.to_dict()
                 for deal in deals
             ]
+        ),
+        HTTPStatus.OK
+    )
+
+
+
+# -------------------------
+# 4. FILTER DEALS BY BUDGET
+# -------------------------
+@deal_bp.route(
+    "/filter",
+    methods=["GET"]
+)
+def filter_deals():
+    """
+    Filter travel deals based on budget range criteria.
+
+    Args:
+        min_price (str, optional): The lowest price point filter constraint.
+        max_price (str, optional): The highest price point filter constraint.
+
+    Returns:
+        tuple: A JSON response with HTTP status code matching operation outcome.
+    """
+
+    min_price = request.args.get(
+        "min_price"
+    )
+
+    max_price = request.args.get(
+        "max_price"
+    )
+
+    validation_error = (
+        validate_budget_query(
+            min_price,
+            max_price
+        )
+    )
+
+    if validation_error:
+
+        logger.warning(
+            f"Invalid filter request: "
+            f"{validation_error}"
+        )
+
+        return (
+            jsonify(
+                {
+                    "message":
+                    validation_error,
+                    "status":
+                    HTTPStatus.BAD_REQUEST.phrase
+                }
+            ),
+            HTTPStatus.BAD_REQUEST
+        )
+
+    logger.info(
+        "Filter budget request received"
+    )
+
+    deals = (
+        DealService.filter_deals_by_budget(
+            min_price,
+            max_price
+        )
+    )
+
+    return (
+        jsonify(
+            {
+                "data": [
+                    deal.to_dict()
+                    for deal in deals
+                ],
+                "status":
+                HTTPStatus.OK.phrase
+            }
         ),
         HTTPStatus.OK
     )

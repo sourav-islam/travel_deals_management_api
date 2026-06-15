@@ -65,3 +65,46 @@ class DealService:
             )
 
         return query.all()
+   
+    @staticmethod
+    def filter_deals_by_budget(
+        min_price,
+        max_price
+    ):
+        """
+        Filter travel deals within a target budget range.
+
+        Args:
+            min_price (str/float): Optional floor limit for the price range.
+            max_price (str/float): Optional ceiling limit for the price range.
+
+        Returns:
+            list: Collection of matching Deal objects within the price range.
+        """
+
+      
+        deals = TravelDeal.query
+
+        parsed_min = (
+            float(min_price)
+            if min_price
+            else 0.0
+        )
+
+        parsed_max = (
+            float(max_price)
+            if max_price
+            else float("inf")
+        )
+
+        filtered_deals = [
+            deal
+            for deal in deals
+            if (
+                parsed_min <=
+                deal.price <=
+                parsed_max
+            )
+        ]
+
+        return filtered_deals

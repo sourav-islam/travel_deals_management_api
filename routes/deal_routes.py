@@ -2,7 +2,7 @@ import logging
 from http import HTTPStatus
 from flask import Blueprint,request, jsonify
 from services.deal_service import DealService
-from utils.validator import validate_deal, validate_search_query, validate_budget_query
+from utils.validator import validate_deal, validate_search_query, validate_budget_query, validate_sort_query
 
 deal_bp = Blueprint("deals", __name__)
 logger = logging.getLogger(
@@ -198,6 +198,86 @@ def filter_deals():
         DealService.filter_deals_by_budget(
             min_price,
             max_price
+        )
+    )
+
+    return (
+        jsonify(
+            {
+                "data": [
+                    deal.to_dict()
+                    for deal in deals
+                ],
+                "status":
+                HTTPStatus.OK.phrase
+            }
+        ),
+        HTTPStatus.OK
+    )
+
+
+
+# -------------------------
+# 5. SORT DEALS BY PRICE
+# -------------------------
+@deal_bp.route(
+    "/sort",
+    methods=["GET"]
+)
+def sort_deals():
+    """
+    Sort travel deals using price fields and orders.
+
+    Args:
+        sort_by (str, optional): The targeted field name for sorting.
+        order (str, optional): The sequence direction choice of asc or desc.
+
+    Returns:
+        tuple: A JSON response with HTTP status code matching operation outcome.
+    """
+
+    sort_by = request.args.get(
+        "sort_by"
+    )
+
+    order = request.args.get(
+        "order"
+    )
+
+    validation_error = (
+        validate_sort_query(
+            sort_by,
+            order
+        )
+    )
+
+    if validation_error:
+
+        logger.warning(
+            f"Invalid sort request: "
+            f"{validation_error}"
+        )
+
+        return (
+            jsonify(
+                {
+                    "message":
+                    validation_error,
+                    "status":
+                    HTTPStatus.BAD_REQUEST.phrase
+                }
+            ),
+            HTTPStatus.BAD_REQUEST
+        )
+
+    logger.info(
+        "Sort deals request received"
+    )
+
+    deals = (
+        DealService.sort_deals(
+            sort_by,
+            order
         )
     )
 

@@ -1,5 +1,6 @@
-import logging
 from database.models import db, TravelDeal
+from utils.recent_deals import RECENT_DEALS
+import logging
 
 
 class DealService:
@@ -159,3 +160,30 @@ class DealService:
         )
 
         return sorted_deals
+    
+    
+    @staticmethod
+    def add_recent_deal(deal_id):
+        """
+        Store recently viewed deal
+        """
+
+        if deal_id in RECENT_DEALS:
+            RECENT_DEALS.remove(deal_id)
+
+        RECENT_DEALS.appendleft(deal_id)
+
+    @staticmethod
+    def get_recent_deal():
+        """
+        Return latest viewed deal
+        """
+
+        if not RECENT_DEALS:
+            return None
+
+        latest_deal_id = RECENT_DEALS[0]
+
+        return TravelDeal.query.get(
+            latest_deal_id
+        )

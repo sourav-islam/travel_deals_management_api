@@ -43,15 +43,36 @@ def get_all_deals():
 # -------------------------
 # 3. GET SINGLE DEAL
 # -------------------------
-@deal_bp.route("/<int:deal_id>", methods=["GET"])
+@deal_bp.route(
+    "/<int:deal_id>",
+    methods=["GET"]
+)
 def get_deal(deal_id):
 
-    deal = DealService.get_deal_by_id(deal_id)
+    deal = (
+        DealService.get_deal_by_id(
+            deal_id
+        )
+    )
 
     if not deal:
-        return jsonify({"message": "Deal not found"}), 404
+        return (
+            jsonify(
+                {
+                    "message":
+                    "Deal not found"
+                }
+            ),
+            404
+        )
 
-    return jsonify(deal.to_dict()), 200
+    DealService.add_recent_deal(
+        deal.id
+    )
+
+    return jsonify(
+        deal.to_dict()
+    )
 
 
 
@@ -293,4 +314,33 @@ def sort_deals():
             }
         ),
         HTTPStatus.OK
+    )
+
+
+@deal_bp.route(
+    "/recent",
+    methods=["GET"]
+)
+def get_recent_deal():
+
+    deal = (
+        DealService.get_recent_deal()
+    )
+
+    if not deal:
+        return (
+            jsonify(
+                {
+                    "message":
+                    "No recently viewed deal found"
+                }
+            ),
+            404
+        )
+
+    return (
+        jsonify(
+            deal.to_dict()
+        ),
+        200
     )

@@ -1,7 +1,7 @@
 {
   "info": {
     "_postman_id": "21c96e61-c347-4c6b-8563-e2437d254faa",
-    "name": "New Collection",
+    "name": "Travel_deals_collection",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "55103795",
     "_collection_link": "https://go.postman.co/collection/55103795-21c96e61-c347-4c6b-8563-e2437d254faa?source=collection_link"
@@ -11,15 +11,48 @@
       "name": "Get Health",
       "request": {
         "method": "GET",
-        "header": []
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            ""
+          ]
+        }
       },
       "response": []
     },
     {
       "name": "Post deal",
       "request": {
-        "method": "GET",
-        "header": []
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n        \"destination\": \"Dhaka\",\n        \"id\": 1,\n        \"platform\": \"Booking\",\n        \"price\": 2500.0,\n        \"rating\": 4.5,\n        \"travel_type\": \"Budget\"\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/deals/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "deals",
+            ""
+          ]
+        }
       },
       "response": []
     },
@@ -27,7 +60,17 @@
       "name": "Get All",
       "request": {
         "method": "GET",
-        "header": []
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/deals/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "deals",
+            ""
+          ]
+        }
       },
       "response": []
     },
@@ -35,9 +78,155 @@
       "name": "Get by id",
       "request": {
         "method": "GET",
-        "header": []
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/deals/4",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "deals",
+            "4"
+          ]
+        }
       },
       "response": []
+    },
+    {
+      "name": "Get Search",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/deals/search?destination=dubai&platform=booking&travel_type=luxury",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "deals",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "destination",
+              "value": "dubai"
+            },
+            {
+              "key": "platform",
+              "value": "booking"
+            },
+            {
+              "key": "travel_type",
+              "value": "luxury"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Filter",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/deals/filter?min_price=200&max_price=3000",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "deals",
+            "filter"
+          ],
+          "query": [
+            {
+              "key": "min_price",
+              "value": "200"
+            },
+            {
+              "key": "max_price",
+              "value": "3000"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Sort",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/deals/sort?sort_by=price&order=asc",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "deals",
+            "sort"
+          ],
+          "query": [
+            {
+              "key": "sort_by",
+              "value": "price"
+            },
+            {
+              "key": "order",
+              "value": "asc"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Recent",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/deals/recent",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "deals",
+            "recent"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
     }
   ]
 }

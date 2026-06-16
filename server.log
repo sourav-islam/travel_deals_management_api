@@ -1,2 +1,39 @@
 2026-06-16 13:31:40,820 - WARNING - werkzeug -  * Debugger is active!
 2026-06-16 13:31:40,822 - INFO - werkzeug -  * Debugger PIN: 808-769-194
+2026-06-16 13:47:09,301 - INFO - werkzeug - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-06-16 13:47:09,301 - INFO - werkzeug - [33mPress CTRL+C to quit[0m
+2026-06-16 13:47:09,302 - INFO - werkzeug -  * Restarting with stat
+2026-06-16 13:47:09,859 - WARNING - werkzeug -  * Debugger is active!
+2026-06-16 13:47:09,861 - INFO - werkzeug -  * Debugger PIN: 808-769-194
+2026-06-16 13:47:55,354 - INFO - werkzeug - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-06-16 13:47:55,354 - INFO - werkzeug - [33mPress CTRL+C to quit[0m
+2026-06-16 13:47:55,355 - INFO - werkzeug -  * Restarting with stat
+2026-06-16 13:47:55,921 - WARNING - werkzeug -  * Debugger is active!
+2026-06-16 13:47:55,925 - INFO - werkzeug -  * Debugger PIN: 808-769-194
+2026-06-16 13:48:27,661 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 13:48:27] "[32mGET /deals HTTP/1.1[0m" 308 -
+2026-06-16 13:48:27,674 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 13:48:27] "GET /deals/ HTTP/1.1" 200 -
+2026-06-16 13:50:56,915 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 13:50:56] "GET /deals/1 HTTP/1.1" 200 -
+2026-06-16 13:51:08,300 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 13:51:08] "[32mGET /deals HTTP/1.1[0m" 308 -
+2026-06-16 13:51:08,305 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 13:51:08] "GET /deals/ HTTP/1.1" 200 -
+2026-06-16 13:51:23,150 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 13:51:23] "GET /deals/1 HTTP/1.1" 200 -
+2026-06-16 13:51:33,188 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 13:51:33] "[32mGET /deals HTTP/1.1[0m" 308 -
+2026-06-16 13:51:33,194 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 13:51:33] "GET /deals/ HTTP/1.1" 200 -
+2026-06-16 13:56:02,180 - INFO - werkzeug -  * Detected change in '/home/w3e37/travel_deal_management_api/routes/deal_routes.py', reloading
+2026-06-16 13:56:02,354 - INFO - werkzeug -  * Restarting with stat
+2026-06-16 13:56:02,930 - WARNING - werkzeug -  * Debugger is active!
+2026-06-16 13:56:02,932 - INFO - werkzeug -  * Debugger PIN: 808-769-194
+2026-06-16 13:56:40,231 - INFO - werkzeug -  * Detected change in '/home/w3e37/travel_deal_management_api/services/deal_service.py', reloading
+2026-06-16 13:56:40,394 - INFO - werkzeug -  * Restarting with stat
+2026-06-16 13:56:40,849 - WARNING - werkzeug -  * Debugger is active!
+2026-06-16 13:56:40,852 - INFO - werkzeug -  * Debugger PIN: 808-769-194
+2026-06-16 13:58:43,948 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 13:58:43] "[32mGET /deals HTTP/1.1[0m" 308 -
+2026-06-16 13:58:43,964 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 13:58:43] "GET /deals/ HTTP/1.1" 200 -
+2026-06-16 13:58:56,707 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 13:58:56] "GET /deals/1 HTTP/1.1" 200 -
+2026-06-16 13:59:18,426 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 13:59:18] "[32mGET /deals HTTP/1.1[0m" 308 -
+2026-06-16 13:59:18,435 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 13:59:18] "GET /deals/ HTTP/1.1" 200 -
+2026-06-16 13:59:56,848 - INFO - routes.deal_routes - Successfully wiped travel deal out from repository: 1
+2026-06-16 13:59:56,870 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 13:59:56] "DELETE /deals/1 HTTP/1.1" 200 -
+2026-06-16 14:00:03,967 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 14:00:03] "[32mGET /deals HTTP/1.1[0m" 308 -
+2026-06-16 14:00:03,973 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 14:00:03] "GET /deals/ HTTP/1.1" 200 -

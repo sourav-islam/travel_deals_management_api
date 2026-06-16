@@ -454,3 +454,74 @@ def update_travel_deal(
         ),
         HTTPStatus.OK
     )
+
+
+# -------------------------
+# 9. DELETE A DEAL
+# -------------------------
+@deal_bp.route(
+    "/<int:deal_id>",
+    methods=["DELETE"]
+)
+def delete_travel_deal(
+    deal_id
+):
+    """
+    Purge an unwanted travel record row fully out from execution databases.
+
+    Args:
+        deal_id (int): The primary key identifier of the targeted resource.
+
+    Returns:
+        tuple: A JSON response with HTTP status code matching operation outcome.
+    """
+
+    was_deleted = (
+        DealService.delete_deal(
+            deal_id
+        )
+    )
+
+    if not was_deleted:
+
+        logger.error(
+            f"Attempted deletion missed, "
+            f"ID absent from records: {deal_id}"
+        )
+
+        DealService.increment_metric(
+            "failed_requests"
+        )
+
+        return (
+            jsonify(
+                {
+                    "message":
+                    "Resource missing",
+                    "status":
+                    HTTPStatus.NOT_FOUND.phrase
+                }
+            ),
+            HTTPStatus.NOT_FOUND
+        )
+
+    logger.info(
+        f"Successfully wiped travel "
+        f"deal out from repository: {deal_id}"
+    )
+
+    DealService.increment_metric(
+        "success_requests"
+    )
+
+    return (
+        jsonify(
+            {
+                "message":
+                "Deal successfully deleted",
+                "status":
+                HTTPStatus.OK.phrase
+            }
+        ),
+        HTTPStatus.OK
+    )

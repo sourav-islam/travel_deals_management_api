@@ -36,7 +36,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\n        \"destination\": \"Dhaka\",\n        \"id\": 1,\n        \"platform\": \"Booking\",\n        \"price\": 2500.0,\n        \"rating\": 4.5,\n        \"travel_type\": \"Budget\"\n    }",
+          "raw": "{\n        \"destination\": \"France\",\n        \"platform\": \"Web\",\n        \"price\": 3000.0,\n        \"rating\": 4.5,\n        \"travel_type\": \"family\",\n        \"view_count\": 0\n    }",
           "options": {
             "raw": {
               "language": "json"
@@ -62,13 +62,12 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{baseUrl}}/deals/",
+          "raw": "{{baseUrl}}/deals",
           "host": [
             "{{baseUrl}}"
           ],
           "path": [
-            "deals",
-            ""
+            "deals"
           ]
         }
       },
@@ -80,13 +79,13 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{baseUrl}}/deals/4",
+          "raw": "{{baseUrl}}/deals/5",
           "host": [
             "{{baseUrl}}"
           ],
           "path": [
             "deals",
-            "4"
+            "5"
           ]
         }
       },
@@ -98,7 +97,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{baseUrl}}/deals/search?destination=dubai&platform=booking&travel_type=luxury",
+          "raw": "{{baseUrl}}/deals/search?destination=dubai&platform=web&travel_type=luxury",
           "host": [
             "{{baseUrl}}"
           ],
@@ -113,7 +112,7 @@
             },
             {
               "key": "platform",
-              "value": "booking"
+              "value": "web"
             },
             {
               "key": "travel_type",
@@ -130,7 +129,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{baseUrl}}/deals/filter?min_price=200&max_price=3000",
+          "raw": "{{baseUrl}}/deals/filter?min_price=2000&max_price=3000",
           "host": [
             "{{baseUrl}}"
           ],
@@ -141,7 +140,7 @@
           "query": [
             {
               "key": "min_price",
-              "value": "200"
+              "value": "2000"
             },
             {
               "key": "max_price",
@@ -193,6 +192,87 @@
           "path": [
             "deals",
             "recent"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Put deal",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"destination\": \"Paris\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/deals/11",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "deals",
+            "11"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete deal",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/deals/5",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "deals",
+            "5"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Popular",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/deals/popular",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "deals",
+            "popular"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "stats",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/deals/stats",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "deals",
+            "stats"
           ]
         }
       },

@@ -244,3 +244,46 @@
 2026-06-16 17:59:28,641 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:59:28] "GET /deals/5 HTTP/1.1" 200 -
 2026-06-16 17:59:33,459 - INFO - routes.deal_routes - Usage metric analytics extracted
 2026-06-16 17:59:33,485 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:59:33] "GET /deals/stats HTTP/1.1" 200 -
+2026-06-16 18:24:37,724 - INFO - werkzeug - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-06-16 18:24:37,724 - INFO - werkzeug - [33mPress CTRL+C to quit[0m
+2026-06-16 18:24:37,725 - INFO - werkzeug -  * Restarting with stat
+2026-06-16 18:24:38,156 - WARNING - werkzeug -  * Debugger is active!
+2026-06-16 18:24:38,158 - INFO - werkzeug -  * Debugger PIN: 808-769-194
+2026-06-16 18:24:46,161 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 18:24:46] "GET / HTTP/1.1" 200 -
+2026-06-16 18:25:01,862 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 18:25:01] "[35m[1mPOST /deals/ HTTP/1.1[0m" 201 -
+2026-06-16 18:25:08,268 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 18:25:08] "[32mGET /deals HTTP/1.1[0m" 308 -
+2026-06-16 18:25:08,296 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 18:25:08] "GET /deals/ HTTP/1.1" 200 -
+2026-06-16 18:25:26,476 - INFO - routes.deal_routes - Successfully fetched and tracked single deal: 5
+2026-06-16 18:25:26,478 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 18:25:26] "GET /deals/5 HTTP/1.1" 200 -
+2026-06-16 18:25:31,582 - INFO - routes.deal_routes - Search request received
+2026-06-16 18:25:31,584 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 18:25:31] "GET /deals/search?destination=dubai&platform=web&travel_type=luxury HTTP/1.1" 200 -
+2026-06-16 18:25:46,331 - INFO - routes.deal_routes - Filter budget request received
+2026-06-16 18:25:46,335 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 18:25:46] "GET /deals/filter?min_price=2000&max_price=3000 HTTP/1.1" 200 -
+2026-06-16 18:25:59,719 - INFO - routes.deal_routes - Sort deals request received
+2026-06-16 18:25:59,720 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 18:25:59] "GET /deals/sort?sort_by=price&order=asc HTTP/1.1" 200 -
+2026-06-16 18:26:11,105 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 18:26:11] "GET /deals/recent HTTP/1.1" 200 -
+2026-06-16 18:26:21,782 - ERROR - routes.deal_routes - Deal update failed, ID not found: 999
+2026-06-16 18:26:21,801 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 18:26:21] "[33mPUT /deals/999 HTTP/1.1[0m" 404 -
+2026-06-16 18:26:40,037 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 18:26:40] "[32mGET /deals HTTP/1.1[0m" 308 -
+2026-06-16 18:26:40,061 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 18:26:40] "GET /deals/ HTTP/1.1" 200 -
+2026-06-16 18:26:52,229 - INFO - routes.deal_routes - Successfully updated travel deal record: 11
+2026-06-16 18:26:52,252 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 18:26:52] "PUT /deals/11 HTTP/1.1" 200 -
+2026-06-16 18:26:59,470 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 18:26:59] "[32mGET /deals HTTP/1.1[0m" 308 -
+2026-06-16 18:26:59,496 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 18:26:59] "GET /deals/ HTTP/1.1" 200 -
+2026-06-16 18:27:13,233 - INFO - routes.deal_routes - Successfully wiped travel deal out from repository: 11
+2026-06-16 18:27:13,256 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 18:27:13] "DELETE /deals/11 HTTP/1.1" 200 -
+2026-06-16 18:27:21,527 - ERROR - routes.deal_routes - Attempted deletion missed, ID absent from records: 99
+2026-06-16 18:27:21,547 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 18:27:21] "[33mDELETE /deals/99 HTTP/1.1[0m" 404 -
+2026-06-16 18:27:35,071 - ERROR - routes.deal_routes - Attempted deletion missed, ID absent from records: 11
+2026-06-16 18:27:35,094 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 18:27:35] "[33mDELETE /deals/11 HTTP/1.1[0m" 404 -
+2026-06-16 18:27:44,558 - INFO - routes.deal_routes - Successfully wiped travel deal out from repository: 13
+2026-06-16 18:27:44,576 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 18:27:44] "DELETE /deals/13 HTTP/1.1" 200 -
+2026-06-16 18:28:01,005 - INFO - routes.deal_routes - Popular trending deal profiles request received
+2026-06-16 18:28:01,029 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 18:28:01] "GET /deals/popular HTTP/1.1" 200 -
+2026-06-16 18:28:24,816 - INFO - routes.deal_routes - Successfully wiped travel deal out from repository: 5
+2026-06-16 18:28:24,835 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 18:28:24] "DELETE /deals/5 HTTP/1.1" 200 -
+2026-06-16 18:28:29,773 - INFO - routes.deal_routes - Popular trending deal profiles request received
+2026-06-16 18:28:29,798 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 18:28:29] "GET /deals/popular HTTP/1.1" 200 -
+2026-06-16 18:28:37,820 - INFO - routes.deal_routes - Usage metric analytics extracted
+2026-06-16 18:28:37,850 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 18:28:37] "GET /deals/stats HTTP/1.1" 200 -

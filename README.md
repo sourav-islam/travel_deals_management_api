@@ -1,32 +1,36 @@
-# ✈️ Travel Deal Management System (Flask REST API)
+# Travel Deal Management System (Flask REST API)
 
 A modular Flask-based REST API for managing travel deals.  
 This project follows a **layered architecture (Routes → Services → Database)** with proper validation, error handling, and environment-based configuration.
 
 ---
 
-## 🚀 Features
+## Features
 
 ### Core Operations
-- Create travel deals
-- Retrieve all travel deals
-- Retrieve single deal by ID with built-in history tracking
+* **Create Travel Deals:** Add new travel deal profiles with rigorous property checking parameters.
+* **Retrieve All Travel Deals:** Extract the complete collection of active travel deals.
+* **Retrieve Single Deal by ID:** Fetch an individual item by its primary key, dynamically updating its historical view logs and tracking metrics.
+* **Update Travel Deal (New):** Modify active record fields safely using creation-matching schema rules.
+* **Delete Travel Deal (New):** Safely purge records from database rows with error checks for missing IDs.
 
-### Advanced Search & Query Analytics (New)
-- **Advanced Search:** Partial and case-insensitive query matching for destinations, platforms, and travel types
-- **Budget Filtering:** Reusable business logic to filter travel deals within valid minimum and maximum price constraints
-- **Dynamic Sorting:** Sequence ordering dynamically sorted by fields (such as price) in ascending or descending directions
-- **Recently Viewed Deals:** Lightweight, in-memory sequence tracking pipeline showing up to 5 of the latest interactively accessed deals.
+### Advanced Search & Query Analytics
+* **Advanced Search:** Partial and case-insensitive query matching for destinations, platforms, and travel types.
+* **Budget Filtering:** Reusable business filters to extract deals within valid minimum and maximum price constraints.
+* **Dynamic Sorting:** Sequence ordering dynamically sorted by fields (such as price) in ascending or descending directions.
+* **Recently Viewed Deals:** Lightweight, in-memory sequence tracking pipeline showing up to 5 of the latest unique interactively accessed deals.
+* **Most Viewed Deals (New):** Extract up to 5 top trending records dynamically sorted by interactive view count tallies.
 
 ### System Architecture & Quality Controls
-- Standardized API envelope structure (`{"data": [...], "status": "OK"}`) using Python's native `http` status code definitions.
-- Clean, decoupled layered architecture with centralized business profiles inside the service layer.
-- Reusable verification validation logic to isolate edge cases cleanly.
-- Centralized system logger tracking execution paths, invalid entries, and internal statuses (`info`, `warning`, `error`).
-- SQLite database integration alongside automated environment variable configurations (`.env`).
+* **Standardized Envelope:** Uniform response layouts (`{"data": [...], "status": "OK"}`) mapped via native `http` status code phrases.
+* **Decoupled Architecture:** Layered structure isolating routing inputs from centralized service logic and database adapters.
+* **Robust Input Validation:** Reusable validation handling partial updates, missing records, and negative budgets cleanly.
+* **Centralized Logging (New):** Server activity redirected to `logs/server.log` across structured `info`, `warning`, and `error` context streams.
+* **Usage Statistics Tracker (New):** Database-backed schema aggregating total, successful, and failed requests along with top search counts.
+* **Data Integration:** SQLite persistence linked directly through automated environment configuration pipelines (`.env`).
 ---
 
-## 🏗️ Project Architecture
+##  Project Architecture
 
 ```text
 Client (Postman / Frontend)
@@ -57,14 +61,15 @@ project/
 │
 ├── utils/
 │   ├── __init__.py
-│   └── validator.py
+│   ├── validator.py
+│   └── recent_deals.py
 │
 ├── database/
 │   ├── __init__.py
 │   ├── models.py
-│   └── deals.db
+
 ```
-## 🛠️ Tech Stack
+##  Tech Stack
 
 * **Python 3.x**
 * **Flask**
@@ -74,7 +79,7 @@ project/
 
 ---
 
-## ⚙️ Environment Variables
+##  Environment Variables
 
 Create a `.env` file in the root directory:
 
@@ -83,10 +88,10 @@ PORT=5000
 DEBUG=True
 DATABASE_URL=sqlite:///deals.db
 ```
-## 📦 Installation
+##  Installation
 1. Clone Repository
 ```
-git clone <https://github.com/sourav-islam/travel_deals_management_api.git>
+git clone https://github.com/sourav-islam/travel_deals_management_api.git
 cd travel_deals_management_api
 ```
 2. Create Virtual Environment
@@ -108,15 +113,15 @@ Windows
 pip install -r requirements.txt
 pip freeze > requirements.txt
 ```
-▶️ Run Application
+▶ Run Application
 
 ```
 python app.py
 ```
-## 🚀 Base URL
+##  Base URL
 Server will start at: http://127.0.0.1:5000
 
-## 🧳 Travel Deal APIs
+##  Travel Deal APIs
 
 ### Base CRUD Endpoints
 
@@ -136,10 +141,36 @@ Server will start at: http://127.0.0.1:5000
 | `GET` | `/deals/sort` | `sort_by`, `order` | Sort elements dynamically (e.g., `sort_by=price&order=desc`). |
 | `GET` | `/deals/recent` | *None* | Retrieve up to 5 of the most recently viewed travel deals. |
 
-### 🔍 Validation Rules & Edge Cases Handled
+### Advanced Feature & System Monitoring Endpoints (Part 03)
+
+| Method | Endpoint | Parameters | Description |
+| :--- | :--- | :--- | :--- |
+| `PUT` | `/deals/<id>` | *JSON Payload* | Update an existing deal matching creation validation rules. Adds to destination statistics. |
+| `DELETE` | `/deals/<id>` | *None* | Wipes out a travel deal from database rows cleanly and safely handles missing metrics. |
+| `GET` | `/deals/popular` | *None* | Fetch up to 5 of the top trending deals sorted by their interactive `view_count` logs. |
+| `GET` | `/stats` | *None* | Expose the API health dashboard tracking usage performance data and search counters. |
+
+---
+
+##  Operational Tracking Metrics Schema
+
+The statistics analytics engine records transaction state updates directly inside a persistent relational structure.
+
+### `api_metrics` Database Table Visualization
+```text
++---------------------+---------------------+-----------------------------+
+| Field               | Type                | Constraints                 |
++---------------------+---------------------+-----------------------------+
+| id                  | INTEGER             | PRIMARY KEY, AUTOINCREMENT  |
+| metric_key          | VARCHAR(100)        | UNIQUE, NOT NULL            |
+| metric_value        | INTEGER             | DEFAULT 0, NOT NULL         |
++---------------------+---------------------+-----------------------------+
+```
+
+###  Validation Rules & Edge Cases Handled
 
 The system performs strict validation checks before execution to prevent dirty operations:
 
-* **Budget Validation:** `min_price` cannot be negative, and `max_price` cannot be smaller than `min_price`.
+*** Budget Validation:** `min_price` cannot be negative, and `max_price` cannot be smaller than `min_price`.
 * **Sorting Validation:** Restricts sorting exclusively to allowed fields (`price`) and verified direction commands (`asc` / `desc`).
 * **Search Constraints:** Completely empty parameters or unknown structural allocations provide descriptive feedback responses.

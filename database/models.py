@@ -18,7 +18,12 @@ class TravelDeal(db.Model):
     platform = db.Column(db.String(100), nullable=False)
     rating = db.Column(db.Float, nullable=False)
     travel_type = db.Column(db.String(50), nullable=False)
-
+    # Track how many times this unique resource row has been retrieved by a user
+    view_count = db.Column(
+        db.Integer,
+        default=0,
+        nullable=False
+    )
     def to_dict(self):
         """
         Convert model object to dictionary
@@ -31,5 +36,30 @@ class TravelDeal(db.Model):
             "price": self.price,
             "platform": self.platform,
             "rating": self.rating,
-            "travel_type": self.travel_type
+            "travel_type": self.travel_type,
+            "view_count": self.view_count
         }
+    
+class ApiMetric(db.Model):
+    """
+    Maintain atomic usage records tracking requests and analytics snapshots.
+    """
+
+    __tablename__ = "api_metrics"
+
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
+
+    metric_key = db.Column(
+        db.String(100),
+        unique=True,
+        nullable=False
+    )
+
+    metric_value = db.Column(
+        db.Integer,
+        default=0,
+        nullable=False
+    )

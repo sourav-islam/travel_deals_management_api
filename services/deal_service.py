@@ -1,3 +1,5 @@
+from sqlalchemy import desc
+
 from database.models import db, TravelDeal, ApiMetric
 from utils.recent_deals import RECENT_DEALS
 import logging
@@ -5,6 +7,28 @@ import logging
 
 class DealService:
 
+    @staticmethod
+    def increment_metric(
+        key_name
+    ):
+        """
+        Atomically increment targeted system utilization analytics records.
+        """
+        metric = ApiMetric.query.filter_by(
+            metric_key=key_name
+        ).first()
+
+        if not metric:
+            metric = ApiMetric(
+                metric_key=key_name,
+                metric_value=0
+            )
+            db.session.add(metric)
+
+        metric.metric_value += 1
+        db.session.commit()
+
+        
     @staticmethod
     def create_deal(data):
         deal = TravelDeal(
@@ -187,28 +211,6 @@ class DealService:
         return TravelDeal.query.get(
             latest_deal_id
         )
-    
-
-    @staticmethod
-    def increment_metric(
-        key_name
-    ):
-        """
-        Atomically increment targeted system utilization analytics records.
-        """
-        metric = ApiMetric.query.filter_by(
-            metric_key=key_name
-        ).first()
-
-        if not metric:
-            metric = ApiMetric(
-                metric_key=key_name,
-                metric_value=0
-            )
-            db.session.add(metric)
-
-        metric.metric_value += 1
-        db.session.commit()
 
 
     @staticmethod
@@ -301,3 +303,99 @@ class DealService:
         db.session.commit()
 
         return True
+
+
+    @staticmethod
+    def get_popular_deals():
+        """
+        Retrieve popular travel records sorted based on internal view logs.
+
+        Returns:
+            list: A collection containing up to 5 peak view counted deals.
+        """
+
+        # Fetch matching record rows exhibiting peak view activity count values
+        popular_deals = (
+            TravelDeal.query.order_by(
+                desc(
+                    TravelDeal.view_count
+                )
+            )
+            .limit(5)
+            .all()
+        )
+
+        return popular_deals
+    
+ 
+
+    @staticmethod
+    def increment_deal_view(
+        deal_id
+    ):
+        """
+        Atomically increment the view count property of a unique travel deal record.
+
+        Args:
+            deal_id (int): The primary key database ID of the viewed deal.
+
+        Returns:
+            None
+        """
+
+        deal = (
+            TravelDeal.query.get(
+                deal_id
+            )
+        )
+
+        if deal:
+
+            # Add +1 directly to this specific row instance
+            deal.view_count += 1
+
+            # Save the change permanently into your SQLite file
+            db.session.commit()
+    @staticmethod
+    def get_system_statistics():
+        """
+        Synthesize usage logs, error boundaries, and top-searched values.
+        """
+        metrics = ApiMetric.query.all()
+        metrics_map = {
+            m.metric_key: m.metric_value
+            for m in metrics
+        }
+
+        # Find the absolute most frequently set or searched location string
+        dest_metrics = [
+            (k, v)
+            for k, v in metrics_map.items()
+            if k.startswith("search_dest_")
+        ]
+
+        top_destination = "None"
+        if dest_metrics:
+            top_destination = max(
+                dest_metrics,
+                key=lambda x: x[1]
+            )[0].replace("search_dest_", "")
+
+        # Fetch matching record row exhibiting peak view activity count values
+        top_deal_row = TravelDeal.query.order_by(
+            desc(TravelDeal.view_count)
+        ).first()
+
+        top_deal_id = (
+            top_deal_row.id
+            if top_deal_row
+            else None
+        )
+
+        return {
+            "total_requests": metrics_map.get("total_requests", 0),
+            "successful_requests": metrics_map.get("success_requests", 0),
+            "failed_requests": metrics_map.get("failed_requests", 0),
+            "most_searched_destination": top_destination,
+            "most_viewed_deal_id": top_deal_id
+        }

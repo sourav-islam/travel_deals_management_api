@@ -37,3 +37,210 @@
 2026-06-16 13:59:56,870 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 13:59:56] "DELETE /deals/1 HTTP/1.1" 200 -
 2026-06-16 14:00:03,967 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 14:00:03] "[32mGET /deals HTTP/1.1[0m" 308 -
 2026-06-16 14:00:03,973 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 14:00:03] "GET /deals/ HTTP/1.1" 200 -
+2026-06-16 15:59:38,991 - INFO - werkzeug - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-06-16 15:59:38,991 - INFO - werkzeug - [33mPress CTRL+C to quit[0m
+2026-06-16 15:59:38,992 - INFO - werkzeug -  * Restarting with stat
+2026-06-16 15:59:39,464 - WARNING - werkzeug -  * Debugger is active!
+2026-06-16 15:59:39,466 - INFO - werkzeug -  * Debugger PIN: 808-769-194
+2026-06-16 16:00:32,979 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:00:32] "[35m[1mPOST /deals/ HTTP/1.1[0m" 201 -
+2026-06-16 16:00:58,465 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:00:58] "[35m[1mPOST /deals/ HTTP/1.1[0m" 201 -
+2026-06-16 16:02:06,891 - INFO - routes.deal_routes - Popular trending deal profiles request received
+2026-06-16 16:02:06,921 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:02:06] "GET /deals/popular HTTP/1.1" 200 -
+2026-06-16 16:02:41,520 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:02:41] "[32mGET /deals HTTP/1.1[0m" 308 -
+2026-06-16 16:02:41,524 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:02:41] "GET /deals/ HTTP/1.1" 200 -
+2026-06-16 16:03:59,215 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:03:59] "[31m[1mPOST /deals/ HTTP/1.1[0m" 400 -
+2026-06-16 16:04:16,395 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:04:16] "[35m[1mPOST /deals/ HTTP/1.1[0m" 201 -
+2026-06-16 16:04:26,192 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:04:26] "[32mGET /deals HTTP/1.1[0m" 308 -
+2026-06-16 16:04:26,201 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:04:26] "GET /deals/ HTTP/1.1" 200 -
+2026-06-16 16:04:37,811 - INFO - routes.deal_routes - Popular trending deal profiles request received
+2026-06-16 16:04:37,843 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:04:37] "GET /deals/popular HTTP/1.1" 200 -
+2026-06-16 16:27:30,548 - INFO - werkzeug - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-06-16 16:27:30,548 - INFO - werkzeug - [33mPress CTRL+C to quit[0m
+2026-06-16 16:27:30,549 - INFO - werkzeug -  * Restarting with stat
+2026-06-16 16:27:30,968 - WARNING - werkzeug -  * Debugger is active!
+2026-06-16 16:27:30,970 - INFO - werkzeug -  * Debugger PIN: 808-769-194
+2026-06-16 16:27:43,083 - INFO - routes.deal_routes - Popular trending deal profiles request received
+2026-06-16 16:27:43,112 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:27:43] "GET /deals/popular HTTP/1.1" 200 -
+2026-06-16 16:30:26,042 - INFO - routes.deal_routes - Popular trending deal profiles request received
+2026-06-16 16:30:26,069 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:30:26] "GET /deals/popular HTTP/1.1" 200 -
+2026-06-16 16:33:44,755 - INFO - routes.deal_routes - Popular trending deal profiles request received
+2026-06-16 16:33:44,780 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:33:44] "GET /deals/popular HTTP/1.1" 200 -
+2026-06-16 16:34:00,669 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:34:00] "[35m[1mPOST /deals/ HTTP/1.1[0m" 201 -
+2026-06-16 16:34:05,500 - INFO - routes.deal_routes - Popular trending deal profiles request received
+2026-06-16 16:34:05,526 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:34:05] "GET /deals/popular HTTP/1.1" 200 -
+2026-06-16 16:34:45,893 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:34:45] "GET /deals/4 HTTP/1.1" 200 -
+2026-06-16 16:34:54,967 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:34:54] "[32mGET /deals HTTP/1.1[0m" 308 -
+2026-06-16 16:34:55,001 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:34:55] "GET /deals/ HTTP/1.1" 200 -
+2026-06-16 16:35:05,333 - INFO - routes.deal_routes - Popular trending deal profiles request received
+2026-06-16 16:35:05,356 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:35:05] "GET /deals/popular HTTP/1.1" 200 -
+2026-06-16 16:36:50,169 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:36:50] "[35m[1mPOST /deals/ HTTP/1.1[0m" 201 -
+2026-06-16 16:36:55,519 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:36:55] "[35m[1mPOST /deals/ HTTP/1.1[0m" 201 -
+2026-06-16 16:37:01,998 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:37:01] "[32mGET /deals HTTP/1.1[0m" 308 -
+2026-06-16 16:37:02,023 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:37:02] "GET /deals/ HTTP/1.1" 200 -
+2026-06-16 16:37:16,603 - INFO - routes.deal_routes - Popular trending deal profiles request received
+2026-06-16 16:37:16,633 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:37:16] "GET /deals/popular HTTP/1.1" 200 -
+2026-06-16 16:40:44,663 - INFO - routes.deal_routes - Popular trending deal profiles request received
+2026-06-16 16:40:44,687 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:40:44] "GET /deals/popular HTTP/1.1" 200 -
+2026-06-16 16:45:54,603 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:45:54] "GET /deals/4 HTTP/1.1" 200 -
+2026-06-16 16:45:59,427 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:45:59] "GET /deals/4 HTTP/1.1" 200 -
+2026-06-16 16:46:02,237 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:46:02] "GET /deals/4 HTTP/1.1" 200 -
+2026-06-16 16:46:03,752 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:46:03] "GET /deals/4 HTTP/1.1" 200 -
+2026-06-16 16:46:04,934 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:46:04] "GET /deals/4 HTTP/1.1" 200 -
+2026-06-16 16:46:09,647 - INFO - routes.deal_routes - Popular trending deal profiles request received
+2026-06-16 16:46:09,676 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:46:09] "GET /deals/popular HTTP/1.1" 200 -
+2026-06-16 16:46:45,611 - INFO - werkzeug -  * Detected change in '/home/w3e37/travel_deal_management_api/services/deal_service.py', reloading
+2026-06-16 16:46:45,754 - INFO - werkzeug -  * Restarting with stat
+2026-06-16 16:46:46,189 - WARNING - werkzeug -  * Debugger is active!
+2026-06-16 16:46:46,191 - INFO - werkzeug -  * Debugger PIN: 808-769-194
+2026-06-16 16:46:51,220 - INFO - werkzeug -  * Detected change in '/home/w3e37/travel_deal_management_api/routes/deal_routes.py', reloading
+2026-06-16 16:46:51,358 - INFO - werkzeug -  * Restarting with stat
+2026-06-16 16:46:52,091 - WARNING - werkzeug -  * Debugger is active!
+2026-06-16 16:46:52,097 - INFO - werkzeug -  * Debugger PIN: 808-769-194
+2026-06-16 16:46:57,342 - INFO - werkzeug - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-06-16 16:46:57,343 - INFO - werkzeug - [33mPress CTRL+C to quit[0m
+2026-06-16 16:46:57,343 - INFO - werkzeug -  * Restarting with stat
+2026-06-16 16:46:57,878 - WARNING - werkzeug -  * Debugger is active!
+2026-06-16 16:46:57,882 - INFO - werkzeug -  * Debugger PIN: 808-769-194
+2026-06-16 16:47:11,095 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:47:11] "GET /deals/4 HTTP/1.1" 200 -
+2026-06-16 16:47:12,268 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:47:12] "GET /deals/4 HTTP/1.1" 200 -
+2026-06-16 16:47:14,811 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:47:14] "GET /deals/4 HTTP/1.1" 200 -
+2026-06-16 16:47:20,286 - INFO - routes.deal_routes - Popular trending deal profiles request received
+2026-06-16 16:47:20,317 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 16:47:20] "GET /deals/popular HTTP/1.1" 200 -
+2026-06-16 16:49:38,191 - INFO - werkzeug -  * Detected change in '/home/w3e37/travel_deal_management_api/services/deal_service.py', reloading
+2026-06-16 16:49:38,382 - INFO - werkzeug -  * Restarting with stat
+2026-06-16 16:49:38,824 - WARNING - werkzeug -  * Debugger is active!
+2026-06-16 16:49:38,826 - INFO - werkzeug -  * Debugger PIN: 808-769-194
+2026-06-16 16:56:52,504 - INFO - werkzeug -  * Detected change in '/home/w3e37/travel_deal_management_api/routes/deal_routes.py', reloading
+2026-06-16 16:56:52,637 - INFO - werkzeug -  * Restarting with stat
+2026-06-16 16:56:53,108 - WARNING - werkzeug -  * Debugger is active!
+2026-06-16 16:56:53,110 - INFO - werkzeug -  * Debugger PIN: 808-769-194
+2026-06-16 17:02:30,036 - INFO - werkzeug -  * Detected change in '/home/w3e37/travel_deal_management_api/services/deal_service.py', reloading
+2026-06-16 17:02:30,174 - INFO - werkzeug -  * Restarting with stat
+2026-06-16 17:02:30,796 - WARNING - werkzeug -  * Debugger is active!
+2026-06-16 17:02:30,798 - INFO - werkzeug -  * Debugger PIN: 808-769-194
+2026-06-16 17:07:07,379 - INFO - werkzeug -  * Detected change in '/home/w3e37/travel_deal_management_api/routes/deal_routes.py', reloading
+2026-06-16 17:07:07,562 - INFO - werkzeug -  * Restarting with stat
+2026-06-16 17:07:08,142 - WARNING - werkzeug -  * Debugger is active!
+2026-06-16 17:07:08,145 - INFO - werkzeug -  * Debugger PIN: 808-769-194
+2026-06-16 17:08:40,951 - INFO - werkzeug -  * Detected change in '/home/w3e37/travel_deal_management_api/services/deal_service.py', reloading
+2026-06-16 17:08:41,118 - INFO - werkzeug -  * Restarting with stat
+2026-06-16 17:08:41,581 - WARNING - werkzeug -  * Debugger is active!
+2026-06-16 17:08:41,583 - INFO - werkzeug -  * Debugger PIN: 808-769-194
+2026-06-16 17:09:56,487 - INFO - werkzeug - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-06-16 17:09:56,488 - INFO - werkzeug - [33mPress CTRL+C to quit[0m
+2026-06-16 17:09:56,488 - INFO - werkzeug -  * Restarting with stat
+2026-06-16 17:09:56,939 - WARNING - werkzeug -  * Debugger is active!
+2026-06-16 17:09:56,941 - INFO - werkzeug -  * Debugger PIN: 808-769-194
+2026-06-16 17:10:12,921 - INFO - routes.deal_routes - Popular trending deal profiles request received
+2026-06-16 17:10:12,951 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:10:12] "GET /deals/popular HTTP/1.1" 200 -
+2026-06-16 17:10:36,410 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:10:36] "[35m[1mGET /deals/4 HTTP/1.1[0m" 500 -
+2026-06-16 17:10:38,345 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:10:38] "[35m[1mGET /deals/4 HTTP/1.1[0m" 500 -
+2026-06-16 17:15:49,843 - INFO - werkzeug - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-06-16 17:15:49,844 - INFO - werkzeug - [33mPress CTRL+C to quit[0m
+2026-06-16 17:15:49,845 - INFO - werkzeug -  * Restarting with stat
+2026-06-16 17:15:50,383 - WARNING - werkzeug -  * Debugger is active!
+2026-06-16 17:15:50,386 - INFO - werkzeug -  * Debugger PIN: 808-769-194
+2026-06-16 17:15:56,770 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:15:56] "[35m[1mGET /deals/4 HTTP/1.1[0m" 500 -
+2026-06-16 17:16:17,779 - INFO - werkzeug -  * Detected change in '/home/w3e37/travel_deal_management_api/routes/deal_routes.py', reloading
+2026-06-16 17:16:17,934 - INFO - werkzeug -  * Restarting with stat
+2026-06-16 17:16:18,488 - WARNING - werkzeug -  * Debugger is active!
+2026-06-16 17:16:18,490 - INFO - werkzeug -  * Debugger PIN: 808-769-194
+2026-06-16 17:16:25,474 - INFO - werkzeug - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-06-16 17:16:25,474 - INFO - werkzeug - [33mPress CTRL+C to quit[0m
+2026-06-16 17:16:25,475 - INFO - werkzeug -  * Restarting with stat
+2026-06-16 17:16:25,956 - WARNING - werkzeug -  * Debugger is active!
+2026-06-16 17:16:25,958 - INFO - werkzeug -  * Debugger PIN: 808-769-194
+2026-06-16 17:16:30,308 - INFO - routes.deal_routes - Successfully fetched and tracked single deal: 4
+2026-06-16 17:16:30,311 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:16:30] "GET /deals/4 HTTP/1.1" 200 -
+2026-06-16 17:16:33,345 - INFO - routes.deal_routes - Successfully fetched and tracked single deal: 4
+2026-06-16 17:16:33,347 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:16:33] "GET /deals/4 HTTP/1.1" 200 -
+2026-06-16 17:16:34,402 - INFO - routes.deal_routes - Successfully fetched and tracked single deal: 4
+2026-06-16 17:16:34,403 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:16:34] "GET /deals/4 HTTP/1.1" 200 -
+2026-06-16 17:16:42,754 - INFO - routes.deal_routes - Popular trending deal profiles request received
+2026-06-16 17:16:42,783 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:16:42] "GET /deals/popular HTTP/1.1" 200 -
+2026-06-16 17:17:29,481 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:17:29] "[35m[1mPOST /deals/ HTTP/1.1[0m" 201 -
+2026-06-16 17:17:37,372 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:17:37] "[32mGET /deals HTTP/1.1[0m" 308 -
+2026-06-16 17:17:37,399 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:17:37] "GET /deals/ HTTP/1.1" 200 -
+2026-06-16 17:18:04,040 - INFO - routes.deal_routes - Successfully fetched and tracked single deal: 11
+2026-06-16 17:18:04,042 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:18:04] "GET /deals/11 HTTP/1.1" 200 -
+2026-06-16 17:18:07,806 - INFO - routes.deal_routes - Successfully fetched and tracked single deal: 11
+2026-06-16 17:18:07,810 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:18:07] "GET /deals/11 HTTP/1.1" 200 -
+2026-06-16 17:18:09,525 - INFO - routes.deal_routes - Successfully fetched and tracked single deal: 11
+2026-06-16 17:18:09,527 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:18:09] "GET /deals/11 HTTP/1.1" 200 -
+2026-06-16 17:18:23,842 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:18:23] "[33mGET /deals/recent HTTP/1.1[0m" 404 -
+2026-06-16 17:18:38,324 - INFO - routes.deal_routes - Successfully fetched and tracked single deal: 11
+2026-06-16 17:18:38,328 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:18:38] "GET /deals/11 HTTP/1.1" 200 -
+2026-06-16 17:18:43,434 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:18:43] "[33mGET /deals/recent HTTP/1.1[0m" 404 -
+2026-06-16 17:18:58,122 - INFO - routes.deal_routes - Popular trending deal profiles request received
+2026-06-16 17:18:58,148 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:18:58] "GET /deals/popular HTTP/1.1" 200 -
+2026-06-16 17:19:12,366 - INFO - routes.deal_routes - Search request received
+2026-06-16 17:19:12,370 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:19:12] "GET /deals/search?destination=dubai&platform=web&travel_type=luxury HTTP/1.1" 200 -
+2026-06-16 17:19:25,476 - INFO - routes.deal_routes - Filter budget request received
+2026-06-16 17:19:25,477 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:19:25] "GET /deals/filter?min_price=200&max_price=3000 HTTP/1.1" 200 -
+2026-06-16 17:19:40,454 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:19:40] "[32mGET /deals HTTP/1.1[0m" 308 -
+2026-06-16 17:19:40,479 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:19:40] "GET /deals/ HTTP/1.1" 200 -
+2026-06-16 17:19:50,432 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:19:50] "[35m[1mPOST /deals/ HTTP/1.1[0m" 201 -
+2026-06-16 17:33:55,064 - INFO - werkzeug - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-06-16 17:33:55,064 - INFO - werkzeug - [33mPress CTRL+C to quit[0m
+2026-06-16 17:33:55,065 - INFO - werkzeug -  * Restarting with stat
+2026-06-16 17:33:55,582 - WARNING - werkzeug -  * Debugger is active!
+2026-06-16 17:33:55,586 - INFO - werkzeug -  * Debugger PIN: 808-769-194
+2026-06-16 17:34:03,682 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:34:03] "[32mGET /deals HTTP/1.1[0m" 308 -
+2026-06-16 17:34:03,718 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:34:03] "GET /deals/ HTTP/1.1" 200 -
+2026-06-16 17:34:08,565 - INFO - routes.deal_routes - Successfully fetched and tracked single deal: 11
+2026-06-16 17:34:08,567 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:34:08] "GET /deals/11 HTTP/1.1" 200 -
+2026-06-16 17:37:53,770 - INFO - werkzeug -  * Detected change in '/home/w3e37/travel_deal_management_api/routes/deal_routes.py', reloading
+2026-06-16 17:37:53,897 - INFO - werkzeug -  * Restarting with stat
+2026-06-16 17:37:54,510 - WARNING - werkzeug -  * Debugger is active!
+2026-06-16 17:37:54,513 - INFO - werkzeug -  * Debugger PIN: 808-769-194
+2026-06-16 17:38:23,536 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:38:23] "[33mGET /deals/recent HTTP/1.1[0m" 404 -
+2026-06-16 17:50:04,923 - INFO - werkzeug -  * Detected change in '/home/w3e37/travel_deal_management_api/routes/deal_routes.py', reloading
+2026-06-16 17:50:05,097 - INFO - werkzeug -  * Restarting with stat
+2026-06-16 17:50:05,692 - WARNING - werkzeug -  * Debugger is active!
+2026-06-16 17:50:05,697 - INFO - werkzeug -  * Debugger PIN: 808-769-194
+2026-06-16 17:50:09,934 - INFO - werkzeug - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-06-16 17:50:09,934 - INFO - werkzeug - [33mPress CTRL+C to quit[0m
+2026-06-16 17:50:09,935 - INFO - werkzeug -  * Restarting with stat
+2026-06-16 17:50:10,392 - WARNING - werkzeug -  * Debugger is active!
+2026-06-16 17:50:10,394 - INFO - werkzeug -  * Debugger PIN: 808-769-194
+2026-06-16 17:50:28,028 - INFO - routes.deal_routes - Successfully fetched and tracked single deal: 10
+2026-06-16 17:50:28,029 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:50:28] "GET /deals/10 HTTP/1.1" 200 -
+2026-06-16 17:50:33,825 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:50:33] "GET /deals/recent HTTP/1.1" 200 -
+2026-06-16 17:50:42,673 - INFO - routes.deal_routes - Popular trending deal profiles request received
+2026-06-16 17:50:42,699 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:50:42] "GET /deals/popular HTTP/1.1" 200 -
+2026-06-16 17:51:34,018 - INFO - routes.deal_routes - Successfully fetched and tracked single deal: 5
+2026-06-16 17:51:34,020 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:51:34] "GET /deals/5 HTTP/1.1" 200 -
+2026-06-16 17:51:41,080 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:51:41] "GET /deals/recent HTTP/1.1" 200 -
+2026-06-16 17:55:38,116 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:55:38] "[33mGET /deal/stats HTTP/1.1[0m" 404 -
+2026-06-16 17:56:59,717 - INFO - werkzeug - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-06-16 17:56:59,717 - INFO - werkzeug - [33mPress CTRL+C to quit[0m
+2026-06-16 17:56:59,718 - INFO - werkzeug -  * Restarting with stat
+2026-06-16 17:57:00,181 - WARNING - werkzeug -  * Debugger is active!
+2026-06-16 17:57:00,183 - INFO - werkzeug -  * Debugger PIN: 808-769-194
+2026-06-16 17:58:06,832 - INFO - routes.deal_routes - Usage metric analytics extracted
+2026-06-16 17:58:06,854 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:58:06] "GET /deals/stats HTTP/1.1" 200 -
+2026-06-16 17:59:06,390 - INFO - routes.deal_routes - Popular trending deal profiles request received
+2026-06-16 17:59:06,416 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:59:06] "GET /deals/popular HTTP/1.1" 200 -
+2026-06-16 17:59:22,100 - INFO - routes.deal_routes - Successfully fetched and tracked single deal: 5
+2026-06-16 17:59:22,102 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:59:22] "GET /deals/5 HTTP/1.1" 200 -
+2026-06-16 17:59:23,429 - INFO - routes.deal_routes - Successfully fetched and tracked single deal: 5
+2026-06-16 17:59:23,431 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:59:23] "GET /deals/5 HTTP/1.1" 200 -
+2026-06-16 17:59:24,958 - INFO - routes.deal_routes - Successfully fetched and tracked single deal: 5
+2026-06-16 17:59:24,959 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:59:24] "GET /deals/5 HTTP/1.1" 200 -
+2026-06-16 17:59:26,246 - INFO - routes.deal_routes - Successfully fetched and tracked single deal: 5
+2026-06-16 17:59:26,249 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:59:26] "GET /deals/5 HTTP/1.1" 200 -
+2026-06-16 17:59:27,444 - INFO - routes.deal_routes - Successfully fetched and tracked single deal: 5
+2026-06-16 17:59:27,446 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:59:27] "GET /deals/5 HTTP/1.1" 200 -
+2026-06-16 17:59:28,639 - INFO - routes.deal_routes - Successfully fetched and tracked single deal: 5
+2026-06-16 17:59:28,641 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:59:28] "GET /deals/5 HTTP/1.1" 200 -
+2026-06-16 17:59:33,459 - INFO - routes.deal_routes - Usage metric analytics extracted
+2026-06-16 17:59:33,485 - INFO - werkzeug - 127.0.0.1 - - [16/Jun/2026 17:59:33] "GET /deals/stats HTTP/1.1" 200 -

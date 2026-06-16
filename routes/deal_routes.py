@@ -9,6 +9,15 @@ logger = logging.getLogger(
     __name__
 )
 
+#a middleware hook that automatically triggers the function immediately before processing any HTTP request
+@deal_bp.before_request
+def log_and_count_incoming_traffic():
+    """
+    Hook execution paths globally to calculate total incoming traffic logs.
+    """
+    DealService.increment_metric(
+        "total_requests"
+    )
 # -------------------------
 # 1. CREATE DEAL
 # -------------------------
@@ -47,7 +56,18 @@ def get_all_deals():
     "/<int:deal_id>",
     methods=["GET"]
 )
-def get_deal(deal_id):
+def get_deal(
+    deal_id
+):
+    """
+    Fetch a single deal by its primary key identifier.
+
+    Args:
+        deal_id (int): The unique primary key row identifier.
+
+    Returns:
+        tuple: A JSON response containing a single deal object map.
+    """
 
     deal = (
         DealService.get_deal_by_id(
@@ -56,25 +76,58 @@ def get_deal(deal_id):
     )
 
     if not deal:
+
+        logger.error(
+            f"Deal single fetch failed, "
+            f"ID missing: {deal_id}"
+        )
+
+        DealService.increment_metric(
+            "failed_requests"
+        )
+
         return (
             jsonify(
                 {
                     "message":
-                    "Deal not found"
+                    "Deal not found",
+                    "status":
+                    HTTPStatus.NOT_FOUND.phrase
                 }
             ),
-            404
+            HTTPStatus.NOT_FOUND
         )
-# Add to recent deals
+
+    # 1. Increment persistent table view row metrics inside SQL database
+    DealService.increment_deal_view(
+        deal_id
+    )
+    # 2. Call your new method passing ONLY the integer ID
     DealService.add_recent_deal(
         deal.id
     )
 
-    return jsonify(
-        deal.to_dict()
+    # 3. Increment successful global metrics inside tracking database
+    DealService.increment_metric(
+        "success_requests"
     )
 
+    logger.info(
+        f"Successfully fetched and "
+        f"tracked single deal: {deal_id}"
+    )
 
+    return (
+        jsonify(
+            {
+                "data":
+                deal.to_dict(),
+                "status":
+                HTTPStatus.OK.phrase
+            }
+        ),
+        HTTPStatus.OK
+    )
 
 # -------------------------
 # 4. SEARCH DEALS
@@ -521,6 +574,84 @@ def delete_travel_deal(
                 "Deal successfully deleted",
                 "status":
                 HTTPStatus.OK.phrase
+            }
+        ),
+        HTTPStatus.OK
+    )
+
+
+# -------------------------
+# 10. GET POPULAR DEALS
+# -------------------------
+@deal_bp.route(
+    "/popular",
+    methods=["GET"]
+)
+def get_popular_deals():
+    """
+    Fetch trending deal elements displaying premium internal traffic records.
+
+    Returns:
+        tuple: A JSON response with HTTP status code matching operation outcome.
+    """
+
+    logger.info(
+        "Popular trending deal profiles "
+        "request received"
+    )
+
+    popular_list = (
+        DealService.get_popular_deals()
+    )
+
+    # Log successful operation metric to the persistent tracker database
+    DealService.increment_metric(
+        "success_requests"
+    )
+
+    return (
+        jsonify(
+            {
+                "data": [
+                    deal.to_dict()
+                    for deal in popular_list
+                ],
+                "status":
+                HTTPStatus.OK.phrase
+            }
+        ),
+        HTTPStatus.OK
+    )
+
+# -------------------------
+# 11. GET API STATISTICS
+# -------------------------
+@deal_bp.route(
+    "/stats",
+    methods=["GET"]
+)
+def get_api_statistics():
+    """
+    Expose granular service health analytics data and request tallies.
+    """
+    stats_summary = (
+        DealService.get_system_statistics()
+    )
+
+    logger.info(
+        "Usage metric analytics extracted"
+    )
+
+    # Increment success metric right before sending the final status
+    DealService.increment_metric(
+        "success_requests"
+    )
+
+    return (
+        jsonify(
+            {
+                "data": stats_summary,
+                "status": HTTPStatus.OK.phrase
             }
         ),
         HTTPStatus.OK

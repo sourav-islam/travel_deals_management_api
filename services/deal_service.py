@@ -273,4 +273,31 @@ class DealService:
 
         return deal
     
+    @staticmethod
+    def delete_deal(
+        deal_id
+    ):
+        """
+        Safely wipe out targeted deal profiles from persistent database instances.
 
+        Args:
+            deal_id (int): The primary key database ID of the target deal.
+
+        Returns:
+            bool: True if the deletion succeeded, or False if the ID is missing.
+        """
+
+        deal = (
+            TravelDeal.query.get(
+                deal_id
+            )
+        )
+
+        if not deal:
+            return False
+
+        db.session.delete(deal)
+
+        db.session.commit()
+
+        return True

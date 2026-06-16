@@ -1,4 +1,4 @@
-from database.models import db, TravelDeal
+from database.models import db, TravelDeal, ApiMetric
 from utils.recent_deals import RECENT_DEALS
 import logging
 
@@ -187,3 +187,90 @@ class DealService:
         return TravelDeal.query.get(
             latest_deal_id
         )
+    
+
+    @staticmethod
+    def increment_metric(
+        key_name
+    ):
+        """
+        Atomically increment targeted system utilization analytics records.
+        """
+        metric = ApiMetric.query.filter_by(
+            metric_key=key_name
+        ).first()
+
+        if not metric:
+            metric = ApiMetric(
+                metric_key=key_name,
+                metric_value=0
+            )
+            db.session.add(metric)
+
+        metric.metric_value += 1
+        db.session.commit()
+
+
+    @staticmethod
+    def update_deal(
+        deal_id,
+        update_data
+    ):
+        """
+        Apply data changes to a specific record row inside the database.
+
+        Args:
+            deal_id (int): The primary key database ID of the target deal.
+            update_data (dict): The fields to overwrite on the target deal.
+
+        Returns:
+            TravelDeal: The updated SQLAlchemy object, or None if not found.
+        """
+
+        deal = (
+            TravelDeal.query.get(
+                deal_id
+            )
+        )
+
+        if not deal:
+            return None
+
+        # Dynamically apply values safely
+        if "destination" in update_data:
+
+            deal.destination = (
+                update_data["destination"]
+            )
+
+            # Track destination metrics for usage statistics
+            DealService.increment_metric(
+                f"search_dest_"
+                f"{update_data['destination'].lower()}"
+            )
+
+        if "platform" in update_data:
+            deal.platform = (
+                update_data["platform"]
+            )
+
+        if "price" in update_data:
+            deal.price = (
+                update_data["price"]
+            )
+
+        if "rating" in update_data:
+            deal.rating = (
+                update_data["rating"]
+            )
+
+        if "travel_type" in update_data:
+            deal.travel_type = (
+                update_data["travel_type"]
+            )
+
+        db.session.commit()
+
+        return deal
+    
+

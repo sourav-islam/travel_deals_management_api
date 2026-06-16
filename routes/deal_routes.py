@@ -65,7 +65,7 @@ def get_deal(deal_id):
             ),
             404
         )
-
+# Add to recent deals
     DealService.add_recent_deal(
         deal.id
     )
@@ -159,7 +159,7 @@ def search_deals():
 
 
 # -------------------------
-# 4. FILTER DEALS BY BUDGET
+# 5. FILTER DEALS BY BUDGET
 # -------------------------
 @deal_bp.route(
     "/filter",
@@ -239,7 +239,7 @@ def filter_deals():
 
 
 # -------------------------
-# 5. SORT DEALS BY PRICE
+# 6. SORT DEALS BY PRICE
 # -------------------------
 @deal_bp.route(
     "/sort",
@@ -317,11 +317,14 @@ def sort_deals():
     )
 
 
+# -------------------------
+# 7. GET RECENTLY VIEWED DEALS
+# -------------------------
 @deal_bp.route(
     "/recent",
     methods=["GET"]
 )
-def get_recent_deal():
+def get_recent_deals():
 
     deal = (
         DealService.get_recent_deal()
@@ -343,4 +346,111 @@ def get_recent_deal():
             deal.to_dict()
         ),
         200
+    )
+
+
+
+# -------------------------
+# 8. UPDATE A DEAL
+# -------------------------
+@deal_bp.route(
+    "/<int:deal_id>",
+    methods=["PUT"]
+)
+def update_travel_deal(
+    deal_id
+):
+    """
+    Modify an active travel arrangement item mapping within records.
+
+    Args:
+        deal_id (int): The primary key identifier of the targeted resource.
+
+    Returns:
+        tuple: A JSON response with HTTP status code matching operation outcome.
+    """
+
+    payload = (
+        request.get_json()
+    )
+
+    validation_errors = (
+        validate_deal(
+            payload,
+            is_update=True
+        )
+    )
+
+    if validation_errors:
+
+        logger.warning(
+            f"Validation failed for deal "
+            f"update request: {deal_id}"
+        )
+
+        DealService.increment_metric(
+            "failed_requests"
+        )
+
+        return (
+            jsonify(
+                {
+                    "message":
+                    validation_errors,
+                    "status":
+                    HTTPStatus.BAD_REQUEST.phrase
+                }
+            ),
+            HTTPStatus.BAD_REQUEST
+        )
+
+    updated_deal = (
+        DealService.update_deal(
+            deal_id,
+            payload
+        )
+    )
+
+    if not updated_deal:
+
+        logger.error(
+            f"Deal update failed, "
+            f"ID not found: {deal_id}"
+        )
+
+        DealService.increment_metric(
+            "failed_requests"
+        )
+
+        return (
+            jsonify(
+                {
+                    "message":
+                    "Target deal not found",
+                    "status":
+                    HTTPStatus.NOT_FOUND.phrase
+                }
+            ),
+            HTTPStatus.NOT_FOUND
+        )
+
+    logger.info(
+        f"Successfully updated travel "
+        f"deal record: {deal_id}"
+    )
+
+    DealService.increment_metric(
+        "success_requests"
+    )
+
+    return (
+        jsonify(
+            {
+                "data":
+                updated_deal.to_dict(),
+                "status":
+                HTTPStatus.OK.phrase
+            }
+        ),
+        HTTPStatus.OK
     )

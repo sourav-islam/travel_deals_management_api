@@ -1,30 +1,94 @@
 ALLOWED_TRAVEL_TYPES = ["Budget", "Luxury", "Adventure", "Family"]
 
 # Validation functions for travel deals
-def validate_deal(data):
+def validate_deal(
+    data,
+    is_update=False
+):
+    """
+    Validate deal properties during resource creation and updates.
+
+    Args:
+        data (dict): Payload structure map containing key value specifications.
+        is_update (bool): Optimization flag bypass to allow partial field updates.
+
+    Returns:
+        list: Collection of string warnings detailing encountered integrity errors.
+    """
+
     errors = []
 
-    # destination
-    if not data.get("destination") or data["destination"].strip() == "":
-        errors.append("destination cannot be empty")
+    # --- DESTINATION ---
+    # Validate only if present during an update, or validate always during creation
+    if (
+        "destination" in data or
+        not is_update
+    ):
 
-    # price
-    if "price" not in data or data["price"] <= 0:
-        errors.append("price must be positive")
+        if (
+            not data.get("destination") or
+            data["destination"].strip() == ""
+        ):
+            errors.append(
+                "destination cannot be empty"
+            )
 
-    # rating
-    if "rating" not in data or not (1 <= data["rating"] <= 5):
-        errors.append("rating must be between 1 and 5")
+    # --- PRICE ---
+    if (
+        "price" in data or
+        not is_update
+    ):
 
-    # travel_type (Using case-insensitive check here too for safety)
-    current_type = data.get("travel_type", "").strip().lower()
-    allowed_lowercased = [t.lower() for t in ALLOWED_TRAVEL_TYPES]
-    
-    if current_type not in allowed_lowercased:
-        errors.append("travel_type must be Budget, Luxury, Adventure, or Family")
+        if (
+            "price" not in data or
+            data["price"] <= 0
+        ):
+            errors.append(
+                "price must be positive"
+            )
+
+    # --- RATING ---
+    if (
+        "rating" in data or
+        not is_update
+    ):
+
+        if (
+            "rating" not in data or
+            not (1 <= data["rating"] <= 5)
+        ):
+            errors.append(
+                "rating must be between 1 and 5"
+            )
+
+    # --- TRAVEL TYPE ---
+    if (
+        "travel_type" in data or
+        not is_update
+    ):
+
+        current_type = (
+            data.get("travel_type", "")
+            .strip()
+            .lower()
+        )
+
+        allowed_lowercased = [
+            t.lower()
+            for t in ALLOWED_TRAVEL_TYPES
+        ]
+
+        if (
+            current_type
+            not in
+            allowed_lowercased
+        ):
+            errors.append(
+                "travel_type must be Budget, "
+                "Luxury, Adventure, or Family"
+            )
 
     return errors
-
 
 
 

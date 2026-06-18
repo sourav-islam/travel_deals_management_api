@@ -91,8 +91,8 @@ DATABASE_URL=sqlite:///deals.db
 ##  Installation
 1. Clone Repository
 ```
-git clone https://github.com/sourav-islam/travel_deals_management_api.git
-cd travel_deals_management_api
+git clone https://github.com/sourav-islam/md-sourav-islam-travel-deals-api.git
+cd md-sourav-islam-travel-deals-api
 ```
 2. Create Virtual Environment
 ```
